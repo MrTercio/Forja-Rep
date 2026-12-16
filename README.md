@@ -58,3 +58,22 @@ El punto de entrada busca un certificado CA del sistema para TLS. Si el proveedo
 Antes de usar la aplicación, ejecuta las migraciones en la base remota. Puedes crear un archivo local ignorado `.env.vercel` con las variables de esa base y ejecutar `php artisan migrate --env=vercel --seed --force` desde una máquina con acceso a ella. Revisa el host y la base seleccionados antes de ejecutar el comando. Los seeders actualizan las plantillas iniciales, por lo que conviene ejecutarlos una sola vez en una base nueva.
 
 Tras desplegar, comprueba el registro, el inicio de sesión, las rutinas y los rankings. Las sesiones y la caché utilizan la base de datos. Las vistas compiladas se guardan en `/tmp` durante la ejecución de la función.
+
+
+## Recuperación de contraseña en Vercel
+
+Configura un servicio de correo real y la URL pública en las variables de entorno de producción de Vercel. El controlador no genera enlaces si el transporte es de registro o de pruebas.
+
+Por ejemplo, con [SMTP de Resend](https://resend.com/docs/send-with-smtp):
+
+- APP_URL = https://gymverse-two.vercel.app
+- MAIL_MAILER = smtp
+- MAIL_HOST = smtp.resend.com
+- MAIL_PORT = 465
+- MAIL_SCHEME = smtps
+- MAIL_USERNAME = resend
+- MAIL_PASSWORD = clave API de Resend, guardada como secreto en Vercel
+- MAIL_FROM_ADDRESS = dirección de un dominio verificado en Resend
+- MAIL_FROM_NAME = Forja Rep
+
+El remitente onboarding@resend.dev solo sirve para pruebas dirigidas al correo de la cuenta de Resend. Para usuarios reales, verifica un dominio propio. Tras cambiar las variables, vuelve a desplegar en Vercel. Las cuentas locales y las de TiDB pertenecen a bases de datos distintas salvo que se configuren para compartirlas.

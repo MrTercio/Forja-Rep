@@ -26,7 +26,6 @@ foreach ([
     'SESSION_SECURE_COOKIE' => 'true',
     'CACHE_STORE' => 'database',
     'QUEUE_CONNECTION' => 'sync',
-    'MAIL_MAILER' => 'array',
 ] as $name => $value) {
     if (getenv($name) === false && ! isset($_ENV[$name]) && ! isset($_SERVER[$name])) {
         $setEnvironment($name, $value);

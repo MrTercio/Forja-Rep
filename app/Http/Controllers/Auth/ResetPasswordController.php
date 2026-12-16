@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\EmailAddress;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,10 +26,12 @@ class ResetPasswordController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', 'min:8'],
+            'token' => ['required', 'string'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string', 'confirmed', 'min:8'],
         ]);
+
+        $validated['email'] = EmailAddress::normalize($validated['email']);
 
         $status = Password::reset(
             $validated,
@@ -43,7 +46,7 @@ class ResetPasswordController extends Controller
         );
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+            ? redirect()->route('login')->with('status', 'Tu contraseña se ha restablecido.')
+            : back()->withErrors(['email' => 'El enlace de restablecimiento no es válido o ha caducado.']);
     }
 }
