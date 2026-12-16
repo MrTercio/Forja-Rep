@@ -15,7 +15,7 @@
         <div class="hero-note"><span class="note-icon">✓</span> Tu ritmo. Tus objetivos. Tu progreso.</div>
     </div>
 
-    <div class="hero-visual" aria-label="Vista previa del progreso en GYMVERSE">
+    <div class="hero-visual" aria-label="Vista previa del progreso en Forja Rep">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="progress-card">
             <div class="card-topline"><span>PROGRESO PERSONAL</span><span class="live-dot"></span></div>
