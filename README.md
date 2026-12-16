@@ -53,7 +53,7 @@ La aplicación necesita una base de datos remota compatible con MySQL y una cone
 
 En **Settings > Environment Variables**, configura para Production `APP_KEY`, `APP_URL`, `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`. Genera una clave propia para producción con `php artisan key:generate --show` y guárdala solo en Vercel. No subas el archivo `.env` ni compartas las credenciales.
 
-El punto de entrada busca un certificado CA del sistema para TLS. Si el proveedor requiere una CA específica, configura `MYSQL_ATTR_SSL_CA` con la ruta de un certificado accesible en el entorno de ejecución. Para habilitar el envío de enlaces de recuperación, configura un servicio SMTP y sus variables `MAIL_*` en Vercel. Sin SMTP, el correo se descarta mediante el transporte `array`.
+El punto de entrada busca un certificado CA del sistema para TLS. Si el proveedor requiere una CA específica, configura `MYSQL_ATTR_SSL_CA` con la ruta de un certificado accesible en el entorno de ejecución. Para habilitar los enlaces de recuperación, configura el servicio de correo indicado más abajo.
 
 Antes de usar la aplicación, ejecuta las migraciones en la base remota. Puedes crear un archivo local ignorado `.env.vercel` con las variables de esa base y ejecutar `php artisan migrate --env=vercel --seed --force` desde una máquina con acceso a ella. Revisa el host y la base seleccionados antes de ejecutar el comando. Los seeders actualizan las plantillas iniciales, por lo que conviene ejecutarlos una sola vez en una base nueva.
 
@@ -62,17 +62,11 @@ Tras desplegar, comprueba el registro, el inicio de sesión, las rutinas y los r
 
 ## Recuperación de contraseña en Vercel
 
-Configura un servicio de correo real y la URL pública en las variables de entorno de producción de Vercel. El controlador no genera enlaces si el transporte es de registro o de pruebas.
-
-Por ejemplo, con [SMTP de Resend](https://resend.com/docs/send-with-smtp):
+Configura las variables de entorno de producción de Vercel para enviar enlaces mediante la API HTTP de [Resend](https://laravel.com/docs/12.x/mail#resend-driver). El controlador requiere una configuración de correo válida.
 
 - APP_URL = https://gymverse-two.vercel.app
-- MAIL_MAILER = smtp
-- MAIL_HOST = smtp.resend.com
-- MAIL_PORT = 465
-- MAIL_SCHEME = smtps
-- MAIL_USERNAME = resend
-- MAIL_PASSWORD = clave API de Resend, guardada como secreto en Vercel
+- MAIL_MAILER = resend
+- RESEND_API_KEY = clave API de Resend, guardada como secreto en Vercel
 - MAIL_FROM_ADDRESS = dirección de un dominio verificado en Resend
 - MAIL_FROM_NAME = Forja Rep
 

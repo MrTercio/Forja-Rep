@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Support\PasswordResetMail;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -78,6 +79,15 @@ class PasswordRecoveryTest extends TestCase
 
         Notification::assertNothingSent();
         $this->assertDatabaseCount('password_reset_tokens', 0);
+    }
+
+    public function test_resend_requires_an_api_key(): void
+    {
+        config(['mail.default' => 'resend', 'services.resend.key' => '']);
+        $this->assertFalse(PasswordResetMail::isConfigured());
+
+        config(['services.resend.key' => 'test-key']);
+        $this->assertTrue(PasswordResetMail::isConfigured());
     }
 
     public function test_registration_normalizes_and_rejects_case_duplicates(): void

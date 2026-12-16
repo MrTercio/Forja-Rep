@@ -27,6 +27,14 @@ class PasswordResetMail
             return false;
         }
 
+        if ($transport === 'resend') {
+            $key = config('services.resend.key');
+
+            if (! is_string($key) || trim($key) === '') {
+                return false;
+            }
+        }
+
         if ($transport === 'smtp' && app()->isProduction()) {
             $host = config('mail.mailers.'.$mailer.'.host');
 
