@@ -1,0 +1,46 @@
+<?php
+
+return [
+    'accepted' => 'El campo :attribute debe aceptarse.',
+    'array' => 'El campo :attribute debe ser una lista.',
+    'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'distinct' => 'El campo :attribute contiene un valor duplicado.',
+    'email' => 'El campo :attribute debe ser una dirección de correo válida.',
+    'exists' => 'El valor seleccionado para :attribute no es válido.',
+    'in' => 'El valor seleccionado para :attribute no es válido.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'array' => 'El campo :attribute no puede tener más de :max elementos.',
+        'file' => 'El campo :attribute no puede superar :max kilobytes.',
+        'numeric' => 'El campo :attribute no puede ser mayor que :max.',
+        'string' => 'El campo :attribute no puede tener más de :max caracteres.',
+    ],
+    'min' => [
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+        'file' => 'El campo :attribute debe tener al menos :min kilobytes.',
+        'numeric' => 'El campo :attribute debe ser como mínimo :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'size' => [
+        'numeric' => 'El campo :attribute debe ser :size.',
+        'string' => 'El campo :attribute debe tener :size caracteres.',
+    ],
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'El valor de :attribute ya está en uso.',
+    'attributes' => [
+        'country_code' => 'país',
+        'description' => 'descripción',
+        'difficulty' => 'nivel recomendado',
+        'duration_minutes' => 'duración',
+        'email' => 'correo electrónico',
+        'equipment' => 'material',
+        'exercises' => 'ejercicios',
+        'name' => 'nombre',
+        'notes' => 'notas',
+        'password' => 'contraseña',
+        'muscle_group' => 'grupo muscular',
+    ],
+];
