@@ -61,9 +61,37 @@ final class ProductionErrorReporter
             }
         }
 
+        $reason = 'unclassified';
+        $cause = $exception;
+        for ($depth = 0; $cause !== null && $depth < 10; $depth++, $cause = $cause->getPrevious()) {
+            $message = strtolower($cause->getMessage());
+            foreach ([
+                'could not find driver' => 'missing_pdo_driver',
+                'access denied' => 'authentication',
+                'unknown database' => 'database_missing',
+                "doesn't exist" => 'object_missing',
+                'getaddrinfo' => 'dns',
+                'php_network_getaddresses' => 'dns',
+                'connection refused' => 'connection_refused',
+                'timed out' => 'timeout',
+                'certificate' => 'tls',
+                'ssl connection' => 'tls',
+                'tls handshake' => 'tls',
+                'no such file or directory' => 'file_or_socket_missing',
+            ] as $needle => $label) {
+                if (str_contains($message, $needle)) {
+                    $reason = $label;
+                    break 2;
+                }
+            }
+        }
+
         $class = get_class($exception);
 
         return [
+            'version' => 3,
+            'pdo_mysql' => extension_loaded('pdo_mysql'),
+            'reason' => $reason,
             'kind' => $kind,
             'exception' => preg_match('/^[A-Za-z0-9_\\\\]+$/', $class) ? $class : 'unknown',
             'sqlstate' => $sqlState,
