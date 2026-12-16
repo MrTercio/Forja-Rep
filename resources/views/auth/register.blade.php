@@ -4,9 +4,9 @@
 
 @section('content')
 <section class="auth-section container">
-    <div class="auth-intro"><p class="eyebrow">PRIMER PASO</p><h1>Tu progreso<br><span>empieza aquí.</span></h1><p>Crea tu cuenta para guardar tus entrenamientos y sumar experiencia en GYMVERSE.</p></div>
+    <div class="auth-intro"><p class="eyebrow">PRIMER PASO</p><h1>Tu progreso<br><span>empieza aquí.</span></h1><p>Crea tu cuenta para guardar tus entrenamientos y sumar experiencia en Forja Rep.</p></div>
     <div class="auth-card">
-        <div class="auth-card-heading"><span class="tiny-label">ÚNETE A GYMVERSE</span><h2>Crear cuenta</h2><p>¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión</a></p></div>
+        <div class="auth-card-heading"><span class="tiny-label">ÚNETE A Forja Rep</span><h2>Crear cuenta</h2><p>¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión</a></p></div>
         <form method="POST" action="{{ route('register') }}" class="form-stack">
             @csrf
             <div class="field"><label for="name">Nombre público</label><input id="name" name="name" type="text" value="{{ old('name') }}" maxlength="40" autocomplete="name" required autofocus>@error('name')<p class="field-error">{{ $message }}</p>@enderror</div>
