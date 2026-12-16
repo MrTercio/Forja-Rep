@@ -29,7 +29,7 @@
         <div class="routine-grid">
             @foreach ($routines as $routine)
                 <article class="routine-card">
-                    <div class="routine-card-top"><span class="difficulty-pill difficulty-{{ $routine->difficulty }}">{{ ['beginner' => 'Principiante', 'intermediate' => 'Intermedio', 'advanced' => 'Avanzado'][$routine->difficulty] ?? $routine->difficulty }}</span>@if ($routine->is_template)<span class="tiny-label">GYMVERSE</span>@endif</div>
+                    <div class="routine-card-top"><span class="difficulty-pill difficulty-{{ $routine->difficulty }}">{{ ['beginner' => 'Principiante', 'intermediate' => 'Intermedio', 'advanced' => 'Avanzado'][$routine->difficulty] ?? $routine->difficulty }}</span>@if ($routine->is_template)<span class="tiny-label">Forja Rep</span>@endif</div>
                     <h2><a href="{{ route('routines.show', $routine) }}">{{ $routine->name }}</a></h2>
                     <p>{{ Illuminate\Support\Str::limit($routine->description ?: 'Una rutina lista para ayudarte a avanzar.', 120) }}</p>
                     <div class="routine-meta"><span>{{ $routine->exercises_count }} ejercicios</span><span>{{ $routine->user?->name ?? 'Rutina oficial' }}</span></div>

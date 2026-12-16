@@ -6,7 +6,7 @@
 <section class="form-page container">
     <a class="back-link" href="{{ route('routines.index') }}">← Todas las rutinas</a>
     <div class="routine-detail-heading">
-        <div><span class="difficulty-pill difficulty-{{ $routine->difficulty }}">{{ ['beginner' => 'Principiante', 'intermediate' => 'Intermedio', 'advanced' => 'Avanzado'][$routine->difficulty] ?? $routine->difficulty }}</span><h1>{{ $routine->name }}</h1><p>{{ $routine->description ?: 'Una rutina para mantener el ritmo y avanzar sesión a sesión.' }}</p><span class="muted">{{ $routine->user?->name ?? 'Rutina oficial GYMVERSE' }} · {{ $routine->exercises->count() }} ejercicios</span></div>
+        <div><span class="difficulty-pill difficulty-{{ $routine->difficulty }}">{{ ['beginner' => 'Principiante', 'intermediate' => 'Intermedio', 'advanced' => 'Avanzado'][$routine->difficulty] ?? $routine->difficulty }}</span><h1>{{ $routine->name }}</h1><p>{{ $routine->description ?: 'Una rutina para mantener el ritmo y avanzar sesión a sesión.' }}</p><span class="muted">{{ $routine->user?->name ?? 'Rutina oficial Forja Rep' }} · {{ $routine->exercises->count() }} ejercicios</span></div>
         @auth
             @if ((int) $routine->user_id === (int) auth()->id() && ! $routine->is_template)
                 <div class="owner-actions"><a class="button button-outline button-small" href="{{ route('routines.edit', $routine) }}">Editar</a><form method="POST" action="{{ route('routines.destroy', $routine) }}" onsubmit="return confirm('¿Eliminar esta rutina?')">@csrf @method('DELETE')<button class="delete-button" type="submit">Eliminar</button></form></div>
