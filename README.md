@@ -1,4 +1,4 @@
-# GYMVERSE
+# Forja Rep
 
 Aplicación web de entrenamiento y progreso personal desarrollada con Laravel 12, Blade y MySQL.
 
