@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0f0d">
-    <title>@yield('title', 'GYMVERSE') · GYMVERSE</title>
-    <meta name="description" content="Entrena a tu ritmo, registra tu progreso y sube de nivel en GYMVERSE.">
+    <title>@yield('title', 'Forja Rep') · Forja Rep</title>
+    <meta name="description" content="Entrena a tu ritmo, registra tu progreso y sube de nivel en Forja Rep.">
     <link rel="stylesheet" href="{{ asset('css/gymverse.css') }}">
 </head>
 <body>
     <header class="site-header">
         <div class="container nav-wrap">
-            <a class="brand" href="{{ route('home') }}" aria-label="GYMVERSE, inicio">
-                <span class="brand-mark">G</span><span>GYM<span class="brand-light">VERSE</span></span>
+            <a class="brand" href="{{ route('home') }}" aria-label="Forja Rep, inicio">
+                <span class="brand-mark">F</span><span>Forja<span class="brand-light"> Rep</span></span>
             </a>
             <nav class="main-nav" aria-label="Navegación principal">
                 <a href="{{ route('routines.index') }}">Rutinas</a>
@@ -42,7 +42,7 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a class="brand brand-footer" href="{{ route('home') }}"><span class="brand-mark">G</span><span>GYM<span class="brand-light">VERSE</span></span></a>
+            <a class="brand brand-footer" href="{{ route('home') }}"><span class="brand-mark">F</span><span>Forja<span class="brand-light"> Rep</span></span></a>
             <p>Un entrenamiento cada vez.</p>
         </div>
     </footer>
