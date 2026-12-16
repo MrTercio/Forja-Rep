@@ -14,5 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->report(function (Throwable $exception) {
+            if (! app()->environment('production')) {
+                return null;
+            }
+
+            \App\Support\ProductionErrorReporter::report($exception);
+
+            // Avoid writing full queries or credentials to production logs.
+            return false;
+        });
     })->create();
