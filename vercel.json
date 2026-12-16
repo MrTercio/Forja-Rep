@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/index.php", "use": "vercel-php@0.9.0" },
+    { "src": "public/css/**", "use": "@vercel/static" },
+    { "src": "public/favicon.ico", "use": "@vercel/static" },
+    { "src": "public/robots.txt", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/css/(.*)", "dest": "/public/css/$1" },
+    { "src": "/(favicon\\.ico|robots\\.txt)", "dest": "/public/$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}

@@ -44,3 +44,17 @@ La configuración local de XAMPP usa `root` sin contraseña. Si tu instalación 
 - Base de datos: MySQL.
 - Administración local de datos: phpMyAdmin.
 Para habilitar el panel de administración en una cuenta propia, regístrala y cambia su columna `role` a `admin` desde phpMyAdmin. Las altas normales se crean con el rol `user`.
+
+## Despliegue en Vercel
+
+El proyecto incluye un punto de entrada PHP en `api/index.php` y la configuración `vercel.json`. En Vercel, importa el repositorio y selecciona el preset **Other** con el directorio raíz `./`.
+
+La aplicación necesita una base de datos remota compatible con MySQL y una conexión TLS. El MySQL de XAMPP solo está disponible en el equipo local. TiDB Cloud Starter ofrece una cuota gratuita con protocolo MySQL, aunque tiene diferencias de compatibilidad que se deben comprobar al ejecutar las migraciones.
+
+En **Settings > Environment Variables**, configura para Production `APP_KEY`, `APP_URL`, `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`. Genera una clave propia para producción con `php artisan key:generate --show` y guárdala solo en Vercel. No subas el archivo `.env` ni compartas las credenciales.
+
+El punto de entrada busca un certificado CA del sistema para TLS. Si el proveedor requiere una CA específica, configura `MYSQL_ATTR_SSL_CA` con la ruta de un certificado accesible en el entorno de ejecución. Para habilitar el envío de enlaces de recuperación, configura un servicio SMTP y sus variables `MAIL_*` en Vercel. Sin SMTP, el correo se descarta mediante el transporte `array`.
+
+Antes de usar la aplicación, ejecuta las migraciones en la base remota. Puedes crear un archivo local ignorado `.env.vercel` con las variables de esa base y ejecutar `php artisan migrate --env=vercel --seed --force` desde una máquina con acceso a ella. Revisa el host y la base seleccionados antes de ejecutar el comando. Los seeders actualizan las plantillas iniciales, por lo que conviene ejecutarlos una sola vez en una base nueva.
+
+Tras desplegar, comprueba el registro, el inicio de sesión, las rutinas y los rankings. Las sesiones y la caché utilizan la base de datos. Las vistas compiladas se guardan en `/tmp` durante la ejecución de la función.
