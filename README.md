@@ -67,4 +67,6 @@ El sitio configurado es https://gymverse-two.vercel.app. El nombre del repositor
 - `api/` y `vercel.json` contienen la configuración de entrada para Vercel.
 - `tests/` contiene las pruebas automatizadas.
 - [Manual de usuario](docs/manual-usuario.md)
+- [Plan de pruebas](docs/plan-de-pruebas.md)
+- [Bibliografía](docs/bibliografia.md)
 - [Apartados finales de la memoria](docs/memoria-t5.md)
